@@ -2,44 +2,46 @@
 
 function comprar(){
     let tipoIngresso = document.getElementById('tipo-ingresso').value;
-    let quantidade = document.getElementById('qtd').value;
+    let quantidade = parseInt(document.getElementById('qtd').value);
 
-    if (tipo == 'pista'){
+    if (tipoIngresso == 'pista'){
         comprarPista(quantidade);
-    } else if (tipo == 'superior'){
-
+    } else if (tipoIngresso == 'superior'){
+        comprarSuperior(quantidade);
     } else {
-
+        comprarInferior(quantidade)
     }
-    
-    
-    let quantidadeSuperior = document.getElementById('qtd-superior').value;
-    let quantidadeInferior = document.getElementById('qtd-inferior').value;
 }
 
 function comprarPista(qtd){
-    let quantidadePista = document.getElementById('qtd-pista').value;
-    if (qtd < quantidadePista){
-        return quantidadePista - qtd;
+    let quantidadePista = parseInt(document.getElementById('qtd-pista').textContent);
+    if (qtd <= quantidadePista){
+        alert('Compra realizada com sucesso!');
+        quantidadePista = quantidadePista - qtd;
+        document.getElementById('qtd-pista').textContent = quantidadePista;
     } else {
-        alert('Não há ingressos disponíveis para essa quantidade');
+        alert('Quantidade indisponível para tipo pista');
     }
 }
 
 function comprarSuperior(qtd){
-    let quantidadeSuperior = document.getElementById('qtd-superior').value;
-    if (qtd < quantidadeSuperior){
-        return quantidadeSuperior - qtd;
+    let quantidadeSuperior = parseInt(document.getElementById('qtd-superior').textContent);
+    if (qtd <= quantidadeSuperior){
+        alert('Compra realizada com sucesso!');
+        quantidadeSuperior = quantidadeSuperior - qtd;
+        document.getElementById('qtd-superior').textContent = quantidadeSuperior;
     } else {
-        alert('Não há ingressos disponíveis para essa quantidade');
+        alert('Quantidade indisponível para tipo superior');
     }
 }
 
 function comprarInferior(qtd){
-    let quantidadeInferior = document.getElementById('qtd-inferior').value;
-    if (qtd < quantidadeInferior){
-        return quantidadeInferior - qtd;
+    let quantidadeInferior = parseInt(document.getElementById('qtd-inferior').textContent);
+    if (qtd <= quantidadeInferior){
+        alert('Compra realizada com sucesso!');
+        quantidadeInferior = quantidadeInferior - qtd;
+        document.getElementById('qtd-inferior').textContent = quantidadeInferior;
     } else {
-        alert('Não há ingressos disponíveis para essa quantidade');
+        alert('Quantidade indisponível para tipo superior');
     }
 }
