@@ -4,6 +4,12 @@ function comprar(){
     let tipoIngresso = document.getElementById('tipo-ingresso').value;
     let quantidade = parseInt(document.getElementById('qtd').value);
 
+    if (quantidade <= 0){
+        alert('Por favor, indique um valor positivo!');
+        document.getElementById('qtd').value = '';
+        return;
+    }
+
     if (tipoIngresso == 'pista'){
         comprarPista(quantidade);
     } else if (tipoIngresso == 'superior'){
@@ -11,6 +17,8 @@ function comprar(){
     } else {
         comprarInferior(quantidade)
     }
+
+    document.getElementById('qtd').value = '';
 }
 
 function comprarPista(qtd){
